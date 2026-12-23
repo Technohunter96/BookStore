@@ -43,9 +43,16 @@ PORT = 5000
 MONGO_URI = your mongodb uri
 JWT_SECRET = 'abc123'
 PAGE_SIZE = 8
+R2_ACCOUNT_ID = your cloudflare account id
+R2_ACCESS_KEY_ID = r2 access key
+R2_SECRET_ACCESS_KEY = r2 secret
+R2_BUCKET_NAME = your bucket
+R2_PUBLIC_URL = public url of the bucket
 ```
 
-Change the JWT_SECRET and PAGINATION_LIMIT to what you want
+Change the JWT_SECRET and PAGINATION_LIMIT to what you want.
+
+Book covers uploaded in the admin screen (JPG/PNG, max 5 MB, admin only) are stored in Cloudflare R2, not on the server disk, so they survive restarts and redeploys. On Render add the same `R2_*` variables.
 
 ### Install Dependencies (frontend & backend)
 

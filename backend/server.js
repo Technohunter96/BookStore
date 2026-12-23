@@ -26,9 +26,7 @@ app.use("/api/books", bookRoutes)
 app.use("/api/users", userRoutes)
 app.use("/api/upload", uploadRoutes)
 
-// Uploads folder
 const __dirname = path.resolve()
-app.use("/uploads", express.static(path.join(__dirname, "/uploads")))
 
 // Serve static assets if in production
 if (process.env.NODE_ENV === "production") {
